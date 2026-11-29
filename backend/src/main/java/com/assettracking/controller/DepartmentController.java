@@ -2,6 +2,7 @@ package com.assettracking.controller;
 
 import com.assettracking.dto.departmentDTO.DepartmentRequestDTO;
 import com.assettracking.dto.departmentDTO.DepartmentResponseDTO;
+import com.assettracking.dto.departmentDTO.DepartmentUpdateRequestDTO;
 import com.assettracking.dto.departmentDTO.DepartmentUpdateStatusDTO;
 import com.assettracking.service.DepartmentService;
 import jakarta.validation.Valid;
@@ -40,5 +41,10 @@ public class DepartmentController {
     @PatchMapping("/departments/{id}/status")
     public ResponseEntity<DepartmentResponseDTO> changeDepartmentStatus(@PathVariable Long id, @Valid  @RequestBody DepartmentUpdateStatusDTO status){
             return  ResponseEntity.ok().body(departmentService.changeDepartmentStatus(id,status));
+    }
+
+    @PutMapping("/departments/{id}")
+    public ResponseEntity<DepartmentResponseDTO> updateDepartment(@PathVariable Long id, @RequestBody DepartmentUpdateRequestDTO requestDTO){
+        return ResponseEntity.ok().body(departmentService.updateDepartment(id,requestDTO));
     }
 }

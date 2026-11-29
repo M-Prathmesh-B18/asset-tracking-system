@@ -3,6 +3,7 @@ package com.assettracking.service;
 import com.assettracking.dto.userDTO.UserRequestDTO;
 import com.assettracking.dto.userDTO.UserResponseDTO;
 import com.assettracking.dto.userDTO.UserUpdateRequestDTO;
+import com.assettracking.dto.userDTO.UserUpdateStatusDTO;
 import com.assettracking.entity.Role;
 import com.assettracking.entity.User;
 import com.assettracking.entity.type.Status;
@@ -166,19 +167,11 @@ public class UserServiceImplementation implements UserService {
     }
 
     @Override
-    public UserResponseDTO changeUserStatus(Long id, String status) {
+    public UserResponseDTO changeUserStatus(Long id, UserUpdateStatusDTO status) {
 
         User user=userRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("User not found : "+id));
 
-        UserStatus status1;
-
-        try{
-            status1=UserStatus.valueOf(status.trim().toUpperCase());
-        }catch(IllegalArgumentException ex){
-            throw new IllegalArgumentException("Invalid status value . Allowed : INACTIVE, ACTIVE");
-        }
-
-        user.setStatus(status1);
+        user.setStatus(status.getStatus());
         User updatedUser=userRepository.save(user);
         return modelMapper.map(updatedUser,UserResponseDTO.class);
     }

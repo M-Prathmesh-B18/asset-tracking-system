@@ -3,6 +3,8 @@ package com.assettracking.controller;
 import com.assettracking.dto.userDTO.UserRequestDTO;
 import com.assettracking.dto.userDTO.UserResponseDTO;
 import com.assettracking.dto.userDTO.UserUpdateRequestDTO;
+import com.assettracking.dto.userDTO.UserUpdateStatusDTO;
+import com.assettracking.entity.type.UserStatus;
 import com.assettracking.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -44,7 +46,7 @@ public class UserController {
     }
 
     @PatchMapping("/users/{id}/status")
-    public ResponseEntity<UserResponseDTO> changeUserStatus(@Valid @PathVariable Long id , @RequestBody String status){
+    public ResponseEntity<UserResponseDTO> changeUserStatus(@Valid @PathVariable Long id , @RequestBody UserUpdateStatusDTO status){
         return ResponseEntity.ok().body(userService.changeUserStatus(id,status));
     }
 }
