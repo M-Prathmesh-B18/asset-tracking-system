@@ -2,6 +2,7 @@ package com.assettracking.service;
 
 import com.assettracking.dto.departmentDTO.DepartmentRequestDTO;
 import com.assettracking.dto.departmentDTO.DepartmentResponseDTO;
+import com.assettracking.dto.departmentDTO.DepartmentUpdateRequestDTO;
 import com.assettracking.dto.departmentDTO.DepartmentUpdateStatusDTO;
 import com.assettracking.entity.Department;
 import com.assettracking.entity.type.Status;
@@ -63,5 +64,24 @@ public class DepartmentServiceImplementation implements DepartmentService {
 
         Department updatedDep=departmentRepository.save(dept);
         return modelMapper.map(updatedDep, DepartmentResponseDTO.class);
+    }
+
+    @Override
+    public DepartmentResponseDTO updateDepartment(Long id, DepartmentUpdateRequestDTO requestDTO) {
+        Department dept=departmentRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("Department not found by this id: "+ id));
+
+        if(departmentRepository.existsByDepartmentNameIgnoreCaseAndIdNot(requestDTO.getDepartmentName().trim(), id)){
+            throw new DuplicateResourceFoundException("department name already exists "+requestDTO.getDepartmentName());
+        }
+
+        dept.setDepartmentName(requestDTO.getDepartmentName());
+        dept.setDescription(requestDTO.getDescription());
+        dept.setStatus(requestDTO.getStatus());
+
+        //we dont need to save updated dept because JPA dirty checking handles the update.
+        //Department updatedDept=departmentRepository.save(dept);
+
+
+        return modelMapper.map(dept, DepartmentResponseDTO.class);
     }
 }

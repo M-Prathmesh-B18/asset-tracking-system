@@ -2,6 +2,7 @@ package com.assettracking.service;
 
 import com.assettracking.dto.departmentDTO.DepartmentRequestDTO;
 import com.assettracking.dto.departmentDTO.DepartmentResponseDTO;
+import com.assettracking.dto.departmentDTO.DepartmentUpdateRequestDTO;
 import com.assettracking.dto.departmentDTO.DepartmentUpdateStatusDTO;
 import jakarta.validation.Valid;
 import org.jspecify.annotations.Nullable;
@@ -20,4 +21,6 @@ public interface DepartmentService {
     public DepartmentResponseDTO getDepartmentByName(@Valid String deptName);
 
     public DepartmentResponseDTO changeDepartmentStatus(Long id, DepartmentUpdateStatusDTO status);
+
+    public DepartmentResponseDTO updateDepartment(Long id, DepartmentUpdateRequestDTO requestDTO);
 }
