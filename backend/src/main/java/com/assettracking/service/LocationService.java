@@ -11,5 +11,7 @@ public interface LocationService {
     public LocationResponseDTO createLocation(LocationRequestDTO locationRequestDTO);
     public LocationResponseDTO getLocationByName(String locationName);
     public LocationResponseDTO getLocationByCode(String locationCode);
-    public LocationResponseDTO updateLocation(LocationRequestDTO locationRequestDTO);
+    public LocationResponseDTO updateLocation(Long id,LocationRequestDTO locationRequestDTO);
+    public List<LocationResponseDTO> searchLocation( String locationName);
+    public List<LocationResponseDTO> searchLocationCode(String locationCode);
 }
