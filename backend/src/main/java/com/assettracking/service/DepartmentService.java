@@ -10,6 +10,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Optional;
 
+
 public interface DepartmentService {
 
     public  DepartmentResponseDTO createDepartment(@Valid DepartmentRequestDTO departmentRequestDTO);
